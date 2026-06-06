@@ -1,0 +1,184 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 13,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "AtlasCloudApiConfig",
+      "pos": [20, 40],
+      "size": [340, 130],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        { "name": "api_config", "type": "ATLAS_CONFIG", "links": [1, 3, 6], "slot_index": 0 },
+        { "name": "summary", "type": "STRING", "links": null, "slot_index": 1 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudApiConfig" },
+      "widgets_values": [
+        "PASTE_YOUR_ATLASCLOUD_API_KEY",
+        "https://api.atlascloud.ai",
+        60
+      ]
+    },
+    {
+      "id": 2,
+      "type": "AtlasCloudMediaInput",
+      "pos": [20, 220],
+      "size": [500, 90],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "outputs": [
+        { "name": "media_path_or_url", "type": "STRING", "links": [2], "slot_index": 0 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudMediaInput" },
+      "widgets_values": ["<upload_or_add_file_to_input_folder>", ""]
+    },
+    {
+      "id": 3,
+      "type": "AtlasCloudResolveMedia",
+      "pos": [560, 200],
+      "size": [420, 130],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        { "name": "api_config", "type": "ATLAS_CONFIG", "link": 1 },
+        { "name": "media_path_or_url", "type": "STRING", "link": 2 }
+      ],
+      "outputs": [
+        { "name": "media_url", "type": "STRING", "links": [4], "slot_index": 0 },
+        { "name": "source", "type": "STRING", "links": null, "slot_index": 1 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudResolveMedia" },
+      "widgets_values": []
+    },
+    {
+      "id": 4,
+      "type": "AtlasCloudTextPrompt",
+      "pos": [20, 360],
+      "size": [500, 220],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "outputs": [
+        { "name": "prompt", "type": "STRING", "links": [5], "slot_index": 0 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudTextPrompt" },
+      "widgets_values": [
+        "The subject starts walking forward slowly, natural cinematic camera motion, smooth lighting transitions"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "AtlasCloudSeedanceParams",
+      "pos": [560, 360],
+      "size": [420, 340],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "outputs": [
+        { "name": "params", "type": "ATLAS_PARAMS", "links": [7], "slot_index": 0 },
+        { "name": "params_json", "type": "STRING", "links": null, "slot_index": 1 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudSeedanceParams" },
+      "widgets_values": [
+        "720p",
+        "9:16",
+        5,
+        false,
+        false,
+        false,
+        -1,
+        "",
+        "{}"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "AtlasCloudSubmitImageToVideo",
+      "pos": [1020, 300],
+      "size": [450, 180],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        { "name": "api_config", "type": "ATLAS_CONFIG", "link": 3 },
+        { "name": "first_image_url", "type": "STRING", "link": 4 },
+        { "name": "prompt", "type": "STRING", "link": 5 },
+        { "name": "params", "type": "ATLAS_PARAMS", "link": 7 }
+      ],
+      "outputs": [
+        { "name": "prediction_id", "type": "STRING", "links": [8], "slot_index": 0 },
+        { "name": "submit_response_json", "type": "STRING", "links": null, "slot_index": 1 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudSubmitImageToVideo" },
+      "widgets_values": ["Auto (Recommended)"]
+    },
+    {
+      "id": 7,
+      "type": "AtlasCloudWaitPrediction",
+      "pos": [1510, 300],
+      "size": [390, 180],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        { "name": "api_config", "type": "ATLAS_CONFIG", "link": 6 },
+        { "name": "prediction_id", "type": "STRING", "link": 8 }
+      ],
+      "outputs": [
+        { "name": "status", "type": "STRING", "links": [9], "slot_index": 0 },
+        { "name": "primary_output_url", "type": "STRING", "links": [10], "slot_index": 1 },
+        { "name": "outputs_json", "type": "STRING", "links": null, "slot_index": 2 },
+        { "name": "error", "type": "STRING", "links": [11], "slot_index": 3 },
+        { "name": "saved_file", "type": "STRING", "links": [12], "slot_index": 4 },
+        { "name": "save_status", "type": "STRING", "links": [13], "slot_index": 5 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudWaitPrediction" },
+      "widgets_values": [5, 300, true, "atlascloud", "seedance_i2v", "source"]
+    },
+    {
+      "id": 8,
+      "type": "AtlasCloudVideoResultOutput",
+      "pos": [1940, 300],
+      "size": [420, 180],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        { "name": "status", "type": "STRING", "link": 9 },
+        { "name": "primary_output_url", "type": "STRING", "link": 10 },
+        { "name": "error", "type": "STRING", "link": 11 },
+        { "name": "saved_file", "type": "STRING", "link": 12 },
+        { "name": "save_status", "type": "STRING", "link": 13 }
+      ],
+      "outputs": [
+        { "name": "final_status", "type": "STRING", "links": null, "slot_index": 0 },
+        { "name": "result_path_or_url", "type": "STRING", "links": null, "slot_index": 1 }
+      ],
+      "properties": { "Node name for S&R": "AtlasCloudVideoResultOutput" },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 0, "ATLAS_CONFIG"],
+    [2, 2, 0, 3, 1, "STRING"],
+    [3, 1, 0, 6, 0, "ATLAS_CONFIG"],
+    [4, 3, 0, 6, 1, "STRING"],
+    [5, 4, 0, 6, 2, "STRING"],
+    [6, 1, 0, 7, 0, "ATLAS_CONFIG"],
+    [7, 5, 0, 6, 3, "ATLAS_PARAMS"],
+    [8, 6, 0, 7, 1, "STRING"],
+    [9, 7, 0, 8, 0, "STRING"],
+    [10, 7, 1, 8, 1, "STRING"],
+    [11, 7, 3, 8, 2, "STRING"],
+    [12, 7, 4, 8, 3, "STRING"],
+    [13, 7, 5, 8, 4, "STRING"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": { "ds": { "scale": 1, "offset": [0, 0] } },
+  "version": 0.4
+}
